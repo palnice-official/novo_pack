@@ -75,13 +75,13 @@ $footer=DB::table('footers')->select('*')->first();
                             </ul>
                         </div><!-- end of nav-collapse -->
                     </div>
-                    <div class="col-lg-3 col-md-2 col-2">
+                    <!-- <div class="col-lg-3 col-md-2 col-2">
                         <div class="header-right">                       
                             <div class="close-form">
                                 <a class="theme-btn" href="contact.html">Catalogue</a>
                             </div>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
             </div><!-- end of container -->
         </nav>
