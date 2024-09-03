@@ -31,7 +31,7 @@
 
 </style>
         <!-- start of breadcumb-section -->
-        <div class="wpo-breadcumb-area">
+        <div class="wpo-breadcumb-area" style="background: url({{ asset('/Backend/images/menu/'.$BreadCrumb->banner_image) }})">
             <div class="container">
                 <div class="row">
                     <div class="col-12">

@@ -134,7 +134,7 @@
                                     <div class="form-group row">
                                         <label class="col-sm-4 col-form-label">Signature</label>
                                         <div class="col-sm-8">
-                                            <input type="file" class="form-control" name="signature" required />
+                                            <input type="file" class="form-control" name="signature"  />
                                             <span class="messages"></span>
                                         </div>
                                     </div>

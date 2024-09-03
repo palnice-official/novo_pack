@@ -15,9 +15,9 @@ $footer=DB::table('footers')->select('*')->first();
                                 <div class="social-widget">
                                     <ul>
                                         <li><a href="{{$footer->facebook_link}}"><i class="ti-facebook"></i></a></li>
-                                        <li><a href="{{$footer->facebook_link}}"><i class="ti-twitter-alt"></i></a></li>
+                                     
                                         <li><a href="{{$footer->instagram_link}}"><i class="ti-instagram"></i></a></li>
-                                        <li><a href="{{$footer->google_link}}"><i class="ti-google"></i></a></li>
+                                        <!-- <li><a href="{{$footer->google_link}}"><i class="ti-google"></i></a></li> -->
                                     </ul>
                                 </div>
                             </div>

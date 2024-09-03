@@ -2,12 +2,13 @@
     $currentURL = url()->current(); 
     $slug = basename(parse_url($currentURL, PHP_URL_PATH)); 
     $BreadCrumb = Helper::BlogSeo($slug);
+
 ?>
 @extends('Frontend.layouts.app')
 @section('content')
 
         <!-- start of breadcumb-section -->
-        <div class="wpo-breadcumb-area">
+        <div class="wpo-breadcumb-area" style="background: url({{ asset('/Backend/images/blogs/'.$BreadCrumb->banner_image) }})">
             <div class="container">
                 <div class="row">
                     <div class="col-12">
@@ -58,7 +59,7 @@
                                             <img src="{{ asset('/Backend/images/blogs/'.$b->image) }}" alt="{{$b->alt_tag}}">
                                         </div>
                                         <div class="details">
-                                            <h4><a href="{{ url('/blogdetails') }}">{{$b->title}}</a>
+                                            <h4><a href="{{ url('/blogdetails/'.$b->slug) }}">{{$b->title}}</a>
                                             </h4>
                                             <span class="date">{{ \Carbon\Carbon::parse($b->created_at)->format('M d, Y') }}</span>
                                         </div>

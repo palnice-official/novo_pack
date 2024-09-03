@@ -96,8 +96,7 @@ class ApplicationController extends Controller
 
         $data->update($request->except('image')); // Exclude the 'image' field from the update
 
-        return redirect()->route('
-        .index')->with('success', 'application updated successfully');
+        return redirect()->route('application.index')->with('success', 'application updated successfully');
     }
 
     /**

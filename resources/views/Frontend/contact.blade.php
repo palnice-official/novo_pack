@@ -6,7 +6,7 @@
 @extends('Frontend.layouts.app')
 @section('content')
         <!-- start of breadcumb-section -->
-        <div class="wpo-breadcumb-area">
+        <div class="wpo-breadcumb-area" style="background: url({{ asset('/Backend/images/menu/'.$BreadCrumb->banner_image) }})">
             <div class="container">
                 <div class="row">
                     <div class="col-12">
@@ -87,8 +87,10 @@
                                 </div>
                                 <div>
                                     <input type="text" class="form-control" name="phone" id="name"
-                                        placeholder="Your Phone*" required>
+                                        placeholder="Your Phone*"  oninput="validateNumber(this)" pattern="\d{10,}" minlength="10" maxlength="10" id="userPhone"  title="Enter exactly 10 digits" required>
                                 </div>
+
+
                                 <div>
                                     <input type="email" class="form-control" name="email" id="email"
                                         placeholder="Your Email*" required>
@@ -103,9 +105,7 @@
                                 </div>
                                 <div class="submit-area">
                                     <button type="submit" class="theme-btn">Get in Touch</button>
-                                    <div id="loader">
-                                        <i class="ti-reload"></i>
-                                    </div>
+                                  
                                 </div>
                             </form>
                         </div>
@@ -124,5 +124,6 @@
                     allowfullscreen loading="lazy"	referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
         </section>
+
 
        @endsection

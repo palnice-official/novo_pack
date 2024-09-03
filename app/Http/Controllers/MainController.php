@@ -95,6 +95,7 @@ class MainController extends Controller
     {
         $blog = Blog::select('*')->where('slug',$slug)->first();
         $latest_blog = Blog::latest()->take(3)->get();
+  
         return view('Frontend.blog-details',compact('blog','latest_blog'));
                     
     }
@@ -139,9 +140,26 @@ class MainController extends Controller
         $input = request()->except(['_token', '_method']);
         Contact::create($input);
 
-        $mail = Mail::to('ruksar.rndtechnosoft@gmail.com');
+        $mail = Mail::to('komal.babar@rndtechnosoft.in');
         $mail->send(new ContactEmail($input));
 
-        return back();
+        return redirect()->route('index'); 
     }
+
+    public function inquiry(){
+        $inquiry = Contact::all();
+        return view ('admin.inquiry',compact('inquiry'));
+    }
+   public function inquirydestroy(Request $request)
+{
+    $inquiry = Contact::find($request->id); // Assuming $request contains 'id'
+    
+    if ($inquiry) {
+        $inquiry->delete();
+    }
+    
+    return redirect()->route('inquiry');
+}
+
+
 }   

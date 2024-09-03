@@ -49,6 +49,13 @@ Auth::routes();
 Route::middleware(['auth:sanctum', 'verified'])->get('/home',[App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::group(['middleware' => 'auth'], function() {
 
+
+    
+
+Route::get('/inquiry',[MainController::class, 'inquiry'])->name('inquiry');
+Route::delete('/inquirydestroy/{id}',[MainController::class, 'inquirydestroy'])->name('inquirydestroy');
+
+
 Route::resource('/user', UserController::class);
 Route::resource('/banner',BannerController::class);
 Route::resource('/about',AboutController::class);

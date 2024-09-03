@@ -61,10 +61,15 @@
                                         <div class="form-group row">
                                             <label class="col-sm-2 col-form-label">Long Description</label>
                                             <div class="col-sm-10">
-                                                <textarea rows="3" cols="50" type="text" name="long_description" class="form-control" placeholder="Enter Long Description">{{ $data->long_description}}</textarea>
+                                                <textarea rows="3" cols="50" type="text" name="long_description" class="form-control textarea" placeholder="Enter Long Description">{{ $data->long_description}}</textarea>
                                                 <span class="messages"></span>
                                             </div>
                                         </div>
+
+
+
+
+
                                         
                                         <div class="form-group row">
                                             <label class="col-sm-2 col-form-label">Image<h6 style="font-size: 14px; color: red;">Size:(710 X 300px)</h6></label>
@@ -187,4 +192,6 @@
         });
     </script>
 <!-- [ Main Content ] end -->
+
+
 @include('admin.footer')

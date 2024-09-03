@@ -75,17 +75,74 @@ $footer=DB::table('footers')->select('*')->first();
                             </ul>
                         </div><!-- end of nav-collapse -->
                     </div>
-                    <!-- <div class="col-lg-3 col-md-2 col-2">
+                    <div class="col-lg-3 col-md-2 col-2">
                         <div class="header-right">                       
                             <div class="close-form">
-                                <a class="theme-btn" href="contact.html">Catalogue</a>
+                                <a class="theme-btn" href="#" data-toggle="modal" data-target="#catalogueModal">Contact Us</a>
                             </div>
                         </div>
-                    </div> -->
+                    </div>
+
                 </div>
             </div><!-- end of container -->
         </nav>
     </div>
 </header>
+
+<!-- Catalogue Modal -->
+<div class="modal fade" id="catalogueModal" tabindex="-1" role="dialog" aria-labelledby="catalogueModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="catalogueModalLabel">Contact Us</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="background: transparent; border: none; font-size: xx-large;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Simple Form Design -->
+                <form id="catalogueForm" action="{{ route('inquiry_store') }}" method="post">
+                    @csrf
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" class="form-control" id="phone" name="phone"  oninput="validateNumber(this)" pattern="\d{10,}" minlength="10" maxlength="10" id="userPhone"  title="Enter exactly 10 digits" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" class="form-control" id="address" name="address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea class="form-control" id="message" name="message" rows="3"></textarea>
+                    </div>
+                    <div class="submit-area" style="margin-top:16px;">
+                        <button type="submit" class="theme-btn" style="border-radius:5px;width:100%;">Get in Touch</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom CSS to prevent background scrolling -->
+<style>
+body.modal-open {
+    overflow: hidden;
+}
+</style>
+
+
 <!-- end of header -->
  
