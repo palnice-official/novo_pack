@@ -16,7 +16,7 @@
 @extends('Frontend.layouts.app')
 @section('content')
         <!-- start of breadcumb-section -->
-        <div class="wpo-breadcumb-area" style="background: url({{ asset('http://127.0.0.1:8000/Backend/images/menu/202405170434certificate-1715769491.jpg') }})">
+        <div class="wpo-breadcumb-area" style="background: url({{ asset('	https://rndtd.com/demos/novo_pack/Backend/images/menu/certificate-1725452122.png') }})">
             <div class="container">
                 <div class="row">
                     <div class="col-12">
