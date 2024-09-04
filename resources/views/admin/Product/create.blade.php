@@ -67,6 +67,13 @@
                               </div>
                            </div>
 
+                           <div class="form-group row">
+                              <label class="col-sm-2 col-form-label">description</label>
+                              <div class="col-sm-10">
+                                 <textarea class="textarea" name="long_desc"  cols="30" id ="editor" rows="10" placeholder="Enter long Description"></textarea>
+                              </div>
+                           </div>
+
                             <div class="form-group row">
                                 <label class="col-sm-2 col-form-label">Image</label>
                                 <div class="col-sm-10">
@@ -134,20 +141,24 @@
 </section>
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script>
-        // Function to generate slug from category name
-        function generateSlug(categoryName) {
-            return categoryName.trim().toLowerCase().replace(/\s+/g, '-');
-        }
-    
-        // Event listener for category name input
-        $('#category_name').on('input', function() {
-            // Get the value of the category name input
-            var categoryName = $(this).val();
-            // Generate the slug based on the category name
-            var slug = generateSlug(categoryName);
-            // Update the value of the slug input
-            $('#slug').val(slug);
-        });
-    </script>
+    // Function to generate slug from category name
+    function generateSlug(categoryName) {
+        return categoryName
+            .trim()
+            .toLowerCase()
+            .replace(/\|+/g, '')  // Remove the '|' character
+            .replace(/\s+/g, '-'); // Replace spaces with hyphens
+    }
+
+    // Event listener for category name input
+    $('#category_name').on('input', function() {
+        // Get the value of the category name input
+        var categoryName = $(this).val();
+        // Generate the slug based on the category name
+        var slug = generateSlug(categoryName);
+        // Update the value of the slug input
+        $('#slug').val(slug);
+    });
+</script>
 <!-- [ Main Content ] end -->
 @include('admin.footer')

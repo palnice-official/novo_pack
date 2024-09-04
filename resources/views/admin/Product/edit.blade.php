@@ -70,6 +70,13 @@
                                          <textarea class="textarea" name="description" id="editor" cols="30" rows="10" placeholder="Enter Description" class="form-control" >{{$product->description}}</textarea>
                                       </div>
                                     </div>
+
+                                    <div class="form-group row">
+                                      <label class="col-sm-2 col-form-label">Long Description</label>
+                                      <div class="col-sm-10">
+                                         <textarea class="textarea" name="long_desc" id="editor" cols="30" rows="10" placeholder="Enter Description" class="form-control" >{{$product->long_desc}}</textarea>
+                                      </div>
+                                    </div>
  
                                     <div class="form-group row">
                                         <label class="col-sm-2 col-form-label">Multimages<h6 style="font-size: 14px; color: red;">Size:(710 X 300px)</h6></label>
@@ -149,5 +156,27 @@
 
     </div>
 </section>
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script>
+    // Function to generate slug from category name
+    function generateSlug(categoryName) {
+        return categoryName
+            .trim()
+            .toLowerCase()
+            .replace(/\|+/g, '')  // Remove the '|' character
+            .replace(/\s+/g, '-'); // Replace spaces with hyphens
+    }
+
+    // Event listener for category name input
+    $('#category_name').on('input', function() {
+        // Get the value of the category name input
+        var categoryName = $(this).val();
+        // Generate the slug based on the category name
+        var slug = generateSlug(categoryName);
+        // Update the value of the slug input
+        $('#slug').val(slug);
+    });
+</script>
+
 <!-- [ Main Content ] end -->
 @include('admin.footer')

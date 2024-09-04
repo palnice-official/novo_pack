@@ -23,7 +23,7 @@
 }
 
 .more-details-btn {
-    background-color: #6c757d; /* Secondary color for More Details button */
+    background-color: #223158; /* Secondary color for More Details button */
 }
 
 .inquiry-btn:hover, .more-details-btn:hover {
@@ -93,15 +93,22 @@
     display: none;
     margin-top: 10px;
 }
+.line-1 {
+  height: 5px;
+  background: linear-gradient(to right, #000b47 0%, #96a0d6 50%, white 70%);
 
+}
+.product-details ul li {
+    margin-left: 40px !important;
+}
 
 </style>
  <!-- start of breadcumb-section -->
- <div class="wpo-breadcumb-area">
+ <div class="wpo-breadcumb-area" style="background: url({{ asset('http://127.0.0.1:8000/Backend/images/menu/202405170434certificate-1715769491.jpg') }})">
             <div class="container">
                 <div class="row">
                     <div class="col-12">
-                        <div class="wpo-breadcumb-wrap">
+                        <div class="wpo-breadcumb-wrap" >
                             <h2>{{$BreadCrumb->category_name}}</h2>
                             <ul>
                                 <li><a href="{{('/')}}">Home</a></li>
@@ -138,8 +145,10 @@
                         </div>
                     </div>
                     <div class="col col-lg-6 col-12">
-                        <div class="product-details">
+                        <div class="product-details" style="padding: 20px;">
                             <h2>{{$p->name}}</h2>
+                            <div class="line-1"></div>
+                            <!-- <img src="{{ asset('line.png') }}"  style=" width: 376px;margin-left: -17px;"> -->
                             {!! $p->description !!}
                             <div class="product-buttons">
                                 <button type="button" class="btn btn-primary inquiry-btn" data-toggle="modal" data-target="#inquiryModal">

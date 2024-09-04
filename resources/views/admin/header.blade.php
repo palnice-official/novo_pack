@@ -147,6 +147,12 @@
 						</a>
 					</li>
 					<li class="">
+						<a href="{{url('capability')}}" class="waves-effect waves-dark">
+							<span class="pcoded-micon"><i class="feather icon-home"></i></span>
+							<span class="pcoded-mtext">Capabilities</span>
+						</a>
+					</li>
+					<li class="">
 						<a href="{{url('inquiry')}}" class="waves-effect waves-dark">
 							<span class="pcoded-micon"><i class="feather icon-home"></i></span>
 							<span class="pcoded-mtext">Inquiry</span>

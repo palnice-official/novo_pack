@@ -19,5 +19,6 @@ class Product extends Model
         'meta_keyword',
         'meta_description',
         'meta_canonical',
+        'long_desc'
     ];
 }

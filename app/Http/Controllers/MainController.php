@@ -21,6 +21,7 @@ use App\Models\Footer;
 use App\Models\Title;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\ContactEmail;
+use App\Models\Capabilities;
 
 class MainController extends Controller
 {
@@ -81,8 +82,8 @@ class MainController extends Controller
     }
     public function capabilities()
     {
-        
-        return view('Frontend.capabilities-details');
+        $datas = Capabilities::all();
+        return view('Frontend.capabilities-details',compact('datas'));
                     
     }
     public function blog()

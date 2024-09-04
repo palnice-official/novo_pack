@@ -36,6 +36,7 @@
                                                 <tr style="text-transform: capitalize;">
                                                     <th>Id</th>
                                                     <th>Category</th>
+                                                    <th>Product Name</th>
                                                     <th>Image</th>
                                                     <th>Action</th>
                                                 </tr>
@@ -43,7 +44,7 @@
                                             <tbody>
                                                 <tr>
                                                     @foreach ($data as $banner)
-                                                <td>{{ $banner->id }}</td>
+                                                <td>{{ $loop->index +1 }}</td>
                                                 <td>
                                                     @php
                                                     $matchingProduct = $category->firstWhere('id', $banner->category_id);
@@ -55,6 +56,7 @@
                                                     No Category product found.
                                                     @endif
                                                 </td>
+                                                <td>{{ $banner->name }}</td>
                                                 <td>
                                                     <img src="{{ asset('Backend/images/products/'.$banner->image) }}" alt="{{$banner->alt_tag}}" title="Image" width="200px" height="100px">
                                                 </td>

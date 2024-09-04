@@ -3,10 +3,20 @@
     $slug = basename(parse_url($currentURL, PHP_URL_PATH)); 
     $BreadCrumb = Helper::ProductSeo($slug);
 ?>
+<style>
+    .product-details ul li {
+    margin-left: 40px !important;
+}
+.line-1 {
+  height: 5px;
+  background: linear-gradient(to right, #000b47 0%, #96a0d6 50%, white 70%);
+
+}
+</style>
 @extends('Frontend.layouts.app')
 @section('content')
         <!-- start of breadcumb-section -->
-        <div class="wpo-breadcumb-area">
+        <div class="wpo-breadcumb-area" style="background: url({{ asset('http://127.0.0.1:8000/Backend/images/menu/202405170434certificate-1715769491.jpg') }})">
             <div class="container">
                 <div class="row">
                     <div class="col-12">
@@ -43,12 +53,26 @@
                                         @endforeach    
                                     </div>
                                 </div>
+                                <div class="product-buttons" style="
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+">
+                                <button type="button" class="btn btn-primary inquiry-btn" data-toggle="modal" data-target="#inquiryModal" style=" width: 40%;">
+                                    Inquiry
+                                </button>
+                              
                             </div>
+                            </div>
+                           
                         </div>
+                      
                     </div>
                     <div class="col col-lg-6 col-12">
-                        <div class="product-details">
+                        <div class="product-details" style="padding: 20px;">
                             <h2>{{$product->name}}</h2>
+                            <div class="line-1"></div>
                             {!! $product->description !!}
                         </div> <!-- end product details -->
                     </div> <!-- end col -->
@@ -75,7 +99,7 @@
                             <!-- Tab panes -->
                             <div class="tab-content">
                                 <div role="tabpanel" class="tab-pane active" id="Description">
-                                    {!! $product->description !!}
+                                    {!! $product->long_desc !!}
                                 </div>
                             </div>
                         </div>
@@ -84,5 +108,45 @@
             </div> <!-- end of container -->
         </section>
         <!-- end of wpo-shop-single-section -->
-
+   <!-- Inquiry Modal -->
+   <div class="modal fade" id="inquiryModal" tabindex="-1" role="dialog" aria-labelledby="inquiryModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="inquiryModalLabel">Inquiry Form</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form action="{{ route('inquiry_store') }}" method="post">
+                            @csrf
+                            <div class="form-group">
+                                <label for="name">Your Name*</label>
+                                <input type="text" class="form-control" name="name" id="name" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Your Phone*</label>
+                                <input type="text" class="form-control" name="phone" id="phone" placeholder="Your Phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Your Email*</label>
+                                <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Address</label>
+                                <input type="text" class="form-control" name="address" id="address" placeholder="Address" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea class="form-control" name="message" id="message" rows="4" placeholder="Message..."></textarea>
+                            </div>
+                            <div class="submit-area">
+                                <button type="submit" class="btn btn-primary btn-block">Get in Touch</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
        @endsection

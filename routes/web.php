@@ -17,6 +17,8 @@ use App\Http\Controllers\FooterController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CounterController;
+use App\Http\Controllers\CapabilityController;
+use App\Http\Controllers\GlobalController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -45,6 +47,10 @@ Route::get('/blogdeatils',[MainController::class, 'blogdetails'])->name('blogdet
 Route::get('/productsingle/{slug}',[MainController::class, 'productsingle'])->name('productsingle');
 Route::post('/inquiry_store',[App\Http\Controllers\MainController::class,'inquiry_store'])->name('inquiry_store');
 
+
+
+
+
 Auth::routes();
 Route::middleware(['auth:sanctum', 'verified'])->get('/home',[App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::group(['middleware' => 'auth'], function() {
@@ -71,6 +77,11 @@ Route::resource('/footer',FooterController::class);
 Route::resource('/menu',MenuController::class);
 Route::resource('/product',ProductController::class);
 Route::resource('/counter',CounterController::class);
+Route::resource('/capability',CapabilityController::class);
+Route::resource('/global',GlobalController::class);
+
+Route::get('/country-coordinates', [GlobalController::class, 'getCountryCoordinates'])->name('country.coordinates');
+
 Route::get('/staticseo', [Maincontroller::class, 'staticseo'])->name('staticseo');
 Route::post('/updatestatic', [Maincontroller::class, 'updatestatic'])->name('updatestatic');
 Route::get('/show1', [App\Http\Controllers\CategoryController::class, 'show1'])->name('show1');

@@ -4,6 +4,18 @@
     $BreadCrumb = Helper::BlogSeo($slug);
 
 ?>
+
+<style>
+
+ /* Height for mobile devices */
+ @media (max-width: 768px) {     
+        .myrow {
+           display: block !important;
+        }
+    }
+</style>
+
+
 @extends('Frontend.layouts.app')
 @section('content')
 
@@ -28,7 +40,7 @@
         <!-- start wpo-blog-single-section -->
         <section class="wpo-blog-single-section section-padding">
             <div class="container">
-                <div class="row">
+                <div class="row  myrow">
                     <div class="col col-lg-8">
                         <div class="wpo-blog-content">
                             <div class="post format-standard-image">

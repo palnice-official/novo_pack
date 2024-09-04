@@ -28,7 +28,9 @@
     height: 200px; /* Set your desired height here */
     object-fit: cover; /* Ensures images cover the area while maintaining aspect ratio */
 }
-
+.mylist li {
+    margin-left:13px !important;
+}
 </style>
         <!-- start of breadcumb-section -->
         <div class="wpo-breadcumb-area" style="background: url({{ asset('/Backend/images/menu/'.$BreadCrumb->banner_image) }})">
@@ -46,38 +48,63 @@
                 </div>
             </div>
         </div>
-        <!-- end of wpo-breadcumb-section-->
-        
-        <!-- start wpo-blog-pg-section -->
-        <section class="wpo-blog-pg-section section-padding">
-    <div class="container">
-        <div class="row justify-content-center">
-                    <div class="col-xl-6">
-                        <div class="wpo-section-title-s2">
-                            <h1>Manufacturing Capabilities</h1>
-                        </div>
-                    </div>
-                </div>
-        <div class="row justify-content-center">
-            <div class="col col-lg-12">
-                <div class="wpo-blog-content">
-                    <div class="post format-gallery">
-                        <div class="entry-media">
-                            <div class="post-slider owl-carousel">
-                                <img src="assets/images/blog/img-5.jpg" alt>
-                                <img src="assets/images/blog/img-4.jpg" alt>
-                            </div>
-                        </div><br>
-                        <div class="entry-details">
-                            <h3><a href="blog-single.html">Industrial Profits Grow Faster in First Eight Months.</a></h3>
-                            <p>Industrial is a great career path if you want to build a broad skill set that includes everything from critical thinking and strategic planning to communications. If you love rising to a challenge.</p>
-                        </div>
-                    </div>
-                </div>
+
+        @foreach($datas as $data)
+     
+        <section class="wpo-about-section section-padding">
+            <div class="container">
+                <section id="about" class="about-area about-p pt-120 p-relative">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-lg-12 col-md-12 col-sm-12 pr-30 pb-30">
+                                    <div class="about-title second-atitle pb-25">   
+                                            <h3>{{$data->cap_title}}</h3>   
+                                        
+                                        </div>
+                                        
+                                    <div class="s-about-img p-relative  wow fadeInLeft  animated"   data-animation="fadeInLeft" data-delay=".4s" style="margin-bottom:15px;">
+                                        <img src="{{ asset('/Backend/images/Capabilities/' . $data->cap_img) }}" alt="img" style="box-shadow: 0px 0px 5px 0px rgb(0 0 0 / 40%);">    
+                                    </div>
+
+
+                                
+                                </div>
+                                
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+                                <div class="about-content s-about-content wow fadeInRight animated" data-animation="fadeInRight" data-delay=".4s">
+    {!! $data->cap_desc !!}
+
+    @if($data->cap_point_title || $data->cap_point1 || $data->cap_point2 || $data->cap_point3)
+        <div class="about-title second-atitle pb-10" style="text-align: justify;">
+            <div class="title-strong" style="font-weight: bold; margin-top: 10px;">
+                {{$data->cap_point_title}}
             </div>
         </div>
-    </div> <!-- end container -->
-</section>
+        <ul class="list-style-one mylist" style="text-align: justify;">
+            @if($data->cap_point1)
+                <li style="text-align: left;">{{$data->cap_point1}}</li>
+            @endif
+            @if($data->cap_point2)
+                <li>{{$data->cap_point2}}</li>
+            @endif
+            @if($data->cap_point3)
+                <li>{{$data->cap_point3}}</li>
+            @endif
+        </ul>
+    @endif
+</div>
+
+                                </div>
+                            </div>
+                        </div>   
+                </section>                           
+            </div>
+                        
+		</section>
+           
+        @endforeach
+        </div>
+        </section>
 
 <script>
     $(document).ready(function(){

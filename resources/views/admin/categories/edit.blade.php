@@ -138,5 +138,26 @@
 
     </div>
 </section>
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script>
+        // Function to generate slug from category name
+        function generateSlug(categoryName) {
+            return categoryName.trim().toLowerCase().replace(/\s+/g, '_');
+        }
+    
+        // Event listener for category name input
+        $('#category_name').on('input', function() {
+            // Get the value of the category name input
+            var categoryName = $(this).val();
+            // Generate the slug based on the category name
+            var slug = generateSlug(categoryName);
+            // Update the value of the slug input
+            $('#slug').val(slug);
+        });
+    </script>
+<!-- [ Main Content ] end -->
+
+
 <!-- [ Main Content ] end -->
 @include('admin.footer')

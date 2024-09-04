@@ -3,6 +3,22 @@
     $slug = basename(parse_url($currentURL, PHP_URL_PATH)); 
     $BreadCrumb = Helper::Breadcrumb($slug);
 ?>
+
+<style>
+    /* Default height for desktop */
+    .my-contactform {
+        height: 1180px;
+    }
+
+    /* Height for mobile devices */
+    @media (max-width: 768px) {     
+        .my-contactform {
+            height: 1702px;
+        }
+    }
+</style>
+
+
 @extends('Frontend.layouts.app')
 @section('content')
         <!-- start of breadcumb-section -->
@@ -24,7 +40,7 @@
         <!-- end of wpo-breadcumb-section-->
 
         <!-- start wpo-contact-pg-section -->
-        <section class="wpo-contact-pg-section section-padding">
+        <section class="wpo-contact-pg-section section-padding my-contactform">
             <div class="container">
                 <div class="row">
                     <div class="col col-lg-10 offset-lg-1">
