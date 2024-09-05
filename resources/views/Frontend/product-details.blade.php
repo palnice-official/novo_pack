@@ -24,6 +24,7 @@
                             <h2>{{$BreadCrumb->name}}</h2>
                             <ul>
                                 <li><a href="{{('/')}}">Home</a></li>
+                                 <li><a>Products</a></li>
                                 <li><span>{{$BreadCrumb->name}}</span></li>
                             </ul>
                         </div>

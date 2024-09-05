@@ -48,7 +48,7 @@
                             <div class="row">
                                 <div class="col col-xl-4 col-lg-6 col-md-6 col-12">
                                     <div class="office-info-item"  style="
-    height: 298px !important;
+    height: 350px !important;
 ">
                                         <div class="office-info-icon">
                                             <div class="icon">
@@ -63,7 +63,7 @@
                                 </div>
                                 <div class="col col-xl-4 col-lg-6 col-md-6 col-12">
                                     <div class="office-info-item"  style="
-    height: 298px !important;
+    height: 350px !important;
 ">
                                         <div class="office-info-icon">
                                             <div class="icon">
@@ -79,7 +79,7 @@
                                 </div>
                                 <div class="col col-xl-4 col-lg-6 col-md-6 col-12">
                                     <div class="office-info-item"  style="
-    height: 298px !important;
+    height: 350px !important;
 ">
                                         <div class="office-info-icon">
                                             <div class="icon">
