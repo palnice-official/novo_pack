@@ -49,16 +49,19 @@
             </div>
         </div>
 
-        @foreach($datas as $data)
+       
      
         <section class="wpo-about-section section-padding">
+             @foreach($datas as $data)
             <div class="container">
                 <section id="about" class="about-area about-p pt-120 p-relative">
                         <div class="container">
                             <div class="row align-items-center">
                                 <div class="col-lg-12 col-md-12 col-sm-12 pr-30 pb-30">
-                                    <div class="about-title second-atitle pb-25">   
-                                            <h3>{{$data->cap_title}}</h3>   
+                                    <div class="about-title second-atitle pb-25">  
+                                            </br>
+                                            <h3>{{$data->cap_title}}</h3>  
+                                            <br>
                                         
                                         </div>
                                         
@@ -71,7 +74,7 @@
                                 </div>
                                 
                                 <div class="col-lg-12 col-md-12 col-sm-12">
-                                <div class="about-content s-about-content wow fadeInRight animated" data-animation="fadeInRight" data-delay=".4s">
+                                 <div class="about-content s-about-content wow fadeInRight animated" data-animation="fadeInRight" data-delay=".4s">
     {!! $data->cap_desc !!}
 
     @if($data->cap_point_title || $data->cap_point1 || $data->cap_point2 || $data->cap_point3)
@@ -99,10 +102,10 @@
                         </div>   
                 </section>                           
             </div>
-                        
+                    @endforeach      
 		</section>
            
-        @endforeach
+      
         </div>
         </section>
 

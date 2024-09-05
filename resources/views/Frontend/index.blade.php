@@ -117,7 +117,7 @@
                             <div class="icon">
                                 <img src="{{ asset('Backend/images/category/' . $c->icon) }}" alt="{{$c->icon_alt_tag}}">
                             </div>
-                            <h2><a href="{{('/servicedetails')}}">{{$c->category_name}}</a></h2>
+                            <h2><a href="{{ url('/productsingle', $c->slug)}}">{{$c->category_name}}</a></h2>
                             <!--<p>Sagittis fringilla a scelerisque sitro consetetur nunc. Urna est eget pellentesque.</p>-->
                         </div>
                     </div>

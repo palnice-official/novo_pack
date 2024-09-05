@@ -141,8 +141,8 @@
                                 <label for="message">Message</label>
                                 <textarea class="form-control" name="message" id="message" rows="4" placeholder="Message..."></textarea>
                             </div>
-                            <div class="submit-area">
-                                <button type="submit" class="btn btn-primary btn-block">Get in Touch</button>
+                            <div class="submit-area" style="margin-top:5px;">
+                                <button type="submit" class="btn btn-primary btn-block" style="width: 100%;">Get in Touch</button>
                             </div>
                         </form>
                     </div>

@@ -47,7 +47,9 @@
                         <div class="office-info">
                             <div class="row">
                                 <div class="col col-xl-4 col-lg-6 col-md-6 col-12">
-                                    <div class="office-info-item">
+                                    <div class="office-info-item"  style="
+    height: 298px !important;
+">
                                         <div class="office-info-icon">
                                             <div class="icon">
                                                 <i class="fi flaticon-placeholder"></i>
@@ -60,7 +62,9 @@
                                     </div>
                                 </div>
                                 <div class="col col-xl-4 col-lg-6 col-md-6 col-12">
-                                    <div class="office-info-item">
+                                    <div class="office-info-item"  style="
+    height: 298px !important;
+">
                                         <div class="office-info-icon">
                                             <div class="icon">
                                                 <i class="fi flaticon-email"></i>
@@ -74,7 +78,9 @@
                                     </div>
                                 </div>
                                 <div class="col col-xl-4 col-lg-6 col-md-6 col-12">
-                                    <div class="office-info-item">
+                                    <div class="office-info-item"  style="
+    height: 298px !important;
+">
                                         <div class="office-info-icon">
                                             <div class="icon">
                                                 <i class="fi flaticon-phone-call"></i>
