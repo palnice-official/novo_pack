@@ -1,3 +1,4 @@
+# Laravel Framework
 /.phpunit.cache
 /node_modules
 /public/build
@@ -5,15 +6,74 @@
 /public/storage
 /storage/*.key
 /vendor
+/bootstrap/cache
+/storage/logs
+/storage/framework/cache
+/storage/framework/sessions
+/storage/framework/views
+
+# Environment variables (CRITICAL - contains database passwords, API keys, secrets)
 .env
 .env.backup
 .env.production
-.phpunit.result.cache
-Homestead.json
-Homestead.yaml
+.env.local
+.env.*.local
+.env.*.backup
+
+# Authentication & Composer
 auth.json
+composer.lock
+
+# Testing & Logs
+.phpunit.result.cache
+.phpunit.cache
+*.log
 npm-debug.log
 yarn-error.log
+coverage/
+report/
+
+# IDE / Editor files
 /.fleet
 /.idea
 /.vscode
+*.sublime-project
+*.sublime-workspace
+.project
+.settings/
+.classpath
+*.c9/
+*.iml
+out/
+
+# OS Files
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Development & Temporary files
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+.cache
+tmp/
+temp/
+*.tmp
+*.bak
+*~
+
+# Database files (local SQLite databases)
+*.sqlite
+*.sqlite3
+*.db
+
+# Sensitive local configuration
+/.env.dusk.local
+local.php
+
+# Package manager locks (optional - usually committed)
+# Uncomment below if you prefer not to commit lock files
+# package-lock.json
+# yarn.lock

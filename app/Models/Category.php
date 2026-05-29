@@ -14,6 +14,7 @@ class Category extends Model
         'category_name',
         'slug',
         'image',
+        'description',
         'alt_tag',
         'icon',
         'icon_alt_tag',
@@ -22,4 +23,9 @@ class Category extends Model
         'meta_description',
         'meta_canonical'
     ];
+    
+    public function specifications()
+    {
+        return $this->hasMany(CategorySpecification::class)->orderBy('sort_order');
+    }
 }

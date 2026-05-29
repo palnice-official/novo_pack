@@ -7,14 +7,14 @@
 @section('content')
 
         <!-- start of breadcumb-section -->
-        <div class="wpo-breadcumb-area" style="background: url({{ asset('/Backend/images/menu/'.$BreadCrumb->banner_image) }})">
+        <div class="wpo-breadcumb-area" style="background: url({{ asset('/Backend/images/menu/'.$BreadCrumb->banner_image) }})no-repeat center center/cover;">
             <div class="container">
                 <div class="row">
                     <div class="col-12">
                         <div class="wpo-breadcumb-wrap">
                             <h2>{{$BreadCrumb->page_name}}</h2>
                             <ul>
-                                <li><a href="{{('/')}}">Home</a></li>
+                                <li><a href="{{ url('/') }}">Home</a></li>
                                 <li><span>{{$BreadCrumb->page_name}}</span></li>
                             </ul>
                         </div>

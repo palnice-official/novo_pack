@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('category_name')->nullable();
             $table->string('slug')->nullable();
+            $table->string('description')->nullable();
             $table->string('image')->nullable();
             $table->string('alt_tag')->nullable();
             $table->string('icon')->nullable();

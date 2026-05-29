@@ -16,7 +16,7 @@
 	<meta name="author" content="Phoenixcoded" />
 	<!-- Favicon icon -->
 	<link rel="icon" href="{{asset('admin/assets/images/favicon.ico')}}" type="image/x-icon">
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 	<!-- vendor css -->
 	<link rel="stylesheet" href="{{asset('admin/assets/css/style.css')}}">
 
@@ -79,10 +79,21 @@
 								</a>
 							</li>
 							<li class="">
-								<a href="{{url('application')}}" class="waves-effect waves-dark">
-									<span class="pcoded-mtext">Application</span>
+								<a href="{{url('features')}}" class="waves-effect waves-dark">
+									<span class="pcoded-mtext">Feature</span>
 								</a>
 							</li>
+							<!--<li class="">-->
+							<!--	<a href="{{url('application')}}" class="waves-effect waves-dark">-->
+							<!--		<span class="pcoded-mtext">Application</span>-->
+							<!--	</a>-->
+							<!--</li>-->
+							<li class="{{ request()->is('application-category*') ? 'active' : '' }}">
+                                <a href="{{ route('application-category.index') }}" class="waves-effect waves-dark">
+                                    <span class="pcoded-mtext">Application Categories</span>
+                                </a>
+                            </li>
+
 							<li class="">
 								<a href="{{url('wcs')}}" class="waves-effect waves-dark">
 									<span class="pcoded-mtext">Why Choose Us</span>
@@ -93,11 +104,11 @@
 									<span class="pcoded-mtext">Clients</span>
 								</a>
 							</li>
-							<li class="">
-								<a href="{{url('testimonials')}}" class="waves-effect waves-dark">
-									<span class="pcoded-mtext">Testimonials</span>
-								</a>
-							</li>
+							<!--<li class="">-->
+							<!--	<a href="{{url('testimonials')}}" class="waves-effect waves-dark">-->
+							<!--		<span class="pcoded-mtext">Testimonials</span>-->
+							<!--	</a>-->
+							<!--</li>-->
 						</ul>
 					</li>
 					<li class="pcoded-hasmenu">

@@ -19,6 +19,8 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CounterController;
 use App\Http\Controllers\CapabilityController;
 use App\Http\Controllers\GlobalController;
+use App\Http\Controllers\FeatureController;
+use App\Http\Controllers\ApplicationCategoryController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -46,6 +48,8 @@ Route::get('/capabilities',[MainController::class, 'capabilities'])->name('capab
 Route::get('/blogdeatils',[MainController::class, 'blogdetails'])->name('blogdetails');
 Route::get('/productsingle/{slug}',[MainController::class, 'productsingle'])->name('productsingle');
 Route::post('/inquiry_store',[App\Http\Controllers\MainController::class,'inquiry_store'])->name('inquiry_store');
+// Modal form route
+Route::post('/catalogue_inquiry_store', [App\Http\Controllers\MainController::class, 'catalogueInquiryStore'])->name('catalogue_inquiry_store');
 
 
 
@@ -59,9 +63,9 @@ Route::group(['middleware' => 'auth'], function() {
     
 
 Route::get('/inquiry',[MainController::class, 'inquiry'])->name('inquiry');
-Route::delete('/inquirydestroy/{id}',[MainController::class, 'inquirydestroy'])->name('inquirydestroy');
+Route::delete('/inquiry/{id}', [MainController::class, 'inquirydestroy'])->name('inquirydestroy');
 
-
+Route::resource('features', FeatureController::class);
 Route::resource('/user', UserController::class);
 Route::resource('/banner',BannerController::class);
 Route::resource('/about',AboutController::class);
@@ -94,4 +98,15 @@ Route::get('/show4', [App\Http\Controllers\TestimonialController::class, 'show4'
 Route::post('/update4', [App\Http\Controllers\TestimonialController::class, 'update4'])->name('update4');
 Route::get('/show5', [App\Http\Controllers\BlogController::class, 'show5'])->name('show5');
 Route::post('/update5', [App\Http\Controllers\BlogController::class, 'update5'])->name('update5');
+
+Route::get('/show13', [App\Http\Controllers\ClientController::class, 'show13'])->name('show13');
+Route::post('/updatetitle8', [App\Http\Controllers\ClientController::class, 'updatetitle8'])->name('updatetitle8');
+
+Route::resource('application-category', ApplicationCategoryController::class);
+
+Route::get('category/{id}/specifications', [CategoryController::class, 'manageSpecifications'])->name('category.specifications');
+Route::post('category/{id}/specifications', [CategoryController::class, 'storeSpecification'])->name('category.specifications.store');
+Route::post('specifications/{id}/update', [CategoryController::class, 'updateSpecification'])->name('specifications.update');
+Route::delete('specifications/{id}', [CategoryController::class, 'deleteSpecification'])->name('specifications.delete');
+
 });

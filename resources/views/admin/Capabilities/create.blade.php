@@ -1,4 +1,5 @@
 @include('admin.header')
+
 <!-- [ Main Content ] start -->
 <section class="pcoded-main-container">
     <div class="pcoded-content">
@@ -8,108 +9,110 @@
                 <div class="row align-items-center">
                     <div class="col-md-12">
                         <div class="page-header-title">
-                            <h3 class="m-b-10">Add capability</h3>
+                            <h3 class="m-b-10">Add Capability</h3>
                         </div>
                         <ul class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="{{url('home')}}"><i class="feather icon-home"></i></a></li>
-                            <li class="breadcrumb-item"><a href="{{url('capability')}}">capability</a></li>
-                            <li class="breadcrumb-item"><a href="#!">Create capability</a></li>
+                            <li class="breadcrumb-item"><a href="{{ url('home') }}"><i class="feather icon-home"></i></a></li>
+                            <li class="breadcrumb-item"><a href="{{ url('capability') }}">Capability</a></li>
+                            <li class="breadcrumb-item active">Create Capability</li>
                         </ul>
                     </div>
                 </div>
             </div>
         </div>
         <!-- [ breadcrumb ] end -->
-        <!-- [ Main Content ] start -->
+
         <div class="row">
-            <!-- [ form-element ] start -->
             <div class="col-sm-12">
                 <div class="card">
                     <div class="card-body">
-                    <a href="{{url('capability')}}"><button type="submit" class="btn btn-primary">Back</button></a>
-                        <h3>Add capability</h3>
-                        <div class="row">                  
-                            <div class="col-md-6">
-                                <form action="{{route('capability.store')}}" method="POST" enctype="multipart/form-data">
-                                                @csrf
+                        <a href="{{ url('capability') }}" class="btn btn-primary mb-3">Back</a>
+                        <h3 class="mb-4">Add Capability</h3>
 
-                                                <div class="form-group row">
-                                                   <label class="col-sm-2 col-form-label">Title</label>
-                                                   <div class="col-sm-10">
-                                                      <input type="text" class="form-control" name="cap_title"  placeholder="Title" required/>
-                                                      <span class="messages"></span>
-                                                   </div>
-                                                </div>
+                        <form action="{{ route('capability.store') }}" method="POST" enctype="multipart/form-data">
+                            @csrf
 
-                                                <div class="form-group row">
-                                                    <label class="col-sm-2 col-form-label">Image</label>
-                                                    <div class="col-sm-10">
-                                                       <input type="file" class="form-control" name="cap_img" required/>
-                                                       <span class="messages"></span>
-                                                    </div>
-                                                 </div>
+                            {{-- Title --}}
+                            <div class="form-group row">
+                                <label class="col-sm-6 col-form-label">Title</label>
+                                <div class="col-sm-10">
+                                    <input type="text" class="form-control" name="cap_title" placeholder="Title" value="{{ old('cap_title') }}">
+                                    @error('cap_title')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
+                                </div>
+                            </div>
 
-                                                 <div class="form-group row">
-                                                   <label class="col-sm-2 col-form-label">Image Alt</label>
-                                                   <div class="col-sm-10">
-                                                      <input type="text" class="form-control" name="cap_img_alt"   required/>
-                                                      <span class="messages"></span>
-                                                   </div>
-                                                </div>
+                            {{-- Image --}}
+                            <div class="form-group row">
+                                <label class="col-sm-6 col-form-label">Image</label>
+                                <div class="col-sm-10">
+                                    <input type="file" class="form-control" name="cap_img" accept=".jpg,.jpeg,.png,.webp,.svg">
+                                    @error('cap_img')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
+                                </div>
+                            </div>
 
-                                               <div class="form-group row">
-                                                    <label class="col-sm-2 col-form-label">Description</label>
-                                                    <div class="col-sm-10">
-                                                        <textarea class="textarea form-control" rows="3" name="cap_desc" placeholder="Enter Description"></textarea>
-                                                        <span class="messages"></span>
-                                                    </div>
-                                                </div>
-                                                <div class="form-group row">
-                                                   <label class="col-sm-2 col-form-label">Point Title</label>
-                                                   <div class="col-sm-10">
-                                                      <input type="text" class="form-control" name="cap_point_title"  placeholder="Title" />
-                                                      <span class="messages"></span>
-                                                   </div>
-                                                </div>
-                                                <div class="form-group row">
-                                                   <label class="col-sm-2 col-form-label">Point  1</label>
-                                                   <div class="col-sm-10">
-                                                      <input type="text" class="form-control" name="cap_point1"  placeholder="Title" />
-                                                      <span class="messages"></span>
-                                                   </div>
-                                                </div>
-                                                <div class="form-group row">
-                                                   <label class="col-sm-2 col-form-label">Point  2</label>
-                                                   <div class="col-sm-10">
-                                                      <input type="text" class="form-control" name="cap_point2"  placeholder="Title" />
-                                                      <span class="messages"></span>
-                                                   </div>
-                                                </div>
-                                                <div class="form-group row">
-                                                   <label class="col-sm-2 col-form-label">Point  3</label>
-                                                   <div class="col-sm-10">
-                                                      <input type="text" class="form-control" name="cap_point3"  placeholder="Title" />
-                                                      <span class="messages"></span>
-                                                   </div>
-                                                </div>
+                            {{-- Image Alt --}}
+                            <div class="form-group row">
+                                <label class="col-sm-6 col-form-label">Image Alt</label>
+                                <div class="col-sm-10">
+                                    <input type="text" class="form-control" name="cap_img_alt" placeholder="Image Alt" value="{{ old('cap_img_alt') }}">
+                                    @error('cap_img_alt')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
+                                </div>
+                            </div>
 
-                                                <div class="form-group row">
-                                                   <label class="col-sm-2"></label>
-                                                   <div class="col-sm-10">
-                                                      <button type="submit" class="btn btn-primary m-b-0">Submit</button>
-                                                   </div>
-                                                </div>
-                                             </form>
-                            </div> 
-                        </div>
+                            {{-- Description --}}
+                            <div class="form-group row">
+                                <label class="col-sm-6 col-form-label">Description</label>
+                                <div class="col-sm-10">
+                                    <textarea class="form-control textarea" rows="3" name="cap_desc" placeholder="Enter Description">{{ old('cap_desc') }}</textarea>
+                                    @error('cap_desc')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            {{-- Point Title --}}
+                            <div class="form-group row">
+                                <label class="col-sm-6 col-form-label">Point Title</label>
+                                <div class="col-sm-10">
+                                    <input type="text" class="form-control" name="cap_point_title" placeholder="Point Title" value="{{ old('cap_point_title') }}">
+                                    @error('cap_point_title')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            {{-- Points --}}
+                            @foreach (['cap_point1' => 'Point 1', 'cap_point2' => 'Point 2', 'cap_point3' => 'Point 3'] as $name => $label)
+                                <div class="form-group row">
+                                    <label class="col-sm-6 col-form-label">{{ $label }}</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" class="form-control" name="{{ $name }}" placeholder="{{ $label }}" value="{{ old($name) }}">
+                                        @error($name)
+                                            <small class="text-danger">{{ $message }}</small>
+                                        @enderror
+                                    </div>
+                                </div>
+                            @endforeach
+
+                            {{-- Submit --}}
+                            <div class="form-group row">
+                                <label class="col-sm-2"></label>
+                                <div class="col-sm-10">
+                                    <button type="submit" class="btn btn-primary m-b-0">Submit</button>
+                                </div>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
-            <!-- [ form-element ] end -->
         </div>
-        <!-- [ Main Content ] end -->
-
     </div>
 </section>
-<!-- [ Main Content ] end -->
+
 @include('admin.footer')

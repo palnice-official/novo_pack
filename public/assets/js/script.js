@@ -381,6 +381,9 @@
     sortingGallery();
 
 
+
+
+
     /*------------------------------------------
         = MASONRY GALLERY SETTING
     -------------------------------------------*/
@@ -646,43 +649,76 @@
     /*------------------------------------------
         = Service - slider
     -------------------------------------------*/
+    // if ($(".service-slider").length) {
+    //     $(".service-slider").owlCarousel({
+    //         autoplay: true,
+    //         smartSpeed: 300,
+    //         loop: true,
+    //         autoplayHoverPause: true,
+    //         dots: false,
+    //         arrows: false,
+    //         margin: 20,
+    //         nav: false,
+    //         items: 4,
+    //         responsive: {
+    //             0: {
+    //                 items: 1,
+    //                 margin: 0,
+    //             },
+
+
+    //             768: {
+    //                 items: 2,
+    //             },
+    //             992: {
+    //                 items: 2,
+    //             },
+
+    //             1200: {
+    //                 items: 3,
+    //             },
+
+    //             1400: {
+    //                 margin: 40,
+    //             },
+
+
+    //         }
+    //     });
+    // }
+    
     if ($(".service-slider").length) {
-        $(".service-slider").owlCarousel({
-            autoplay: true,
-            smartSpeed: 300,
-            loop: true,
-            autoplayHoverPause: true,
-            dots: false,
-            arrows: false,
-            margin: 20,
-            nav: false,
-            items: 4,
-            responsive: {
-                0: {
-                    items: 1,
-                    margin: 0,
-                },
-
-
-                768: {
-                    items: 2,
-                },
-                992: {
-                    items: 2,
-                },
-
-                1200: {
-                    items: 3,
-                },
-
-                1400: {
-                    margin: 40,
-                },
-
-
+    $(".service-slider").owlCarousel({
+        autoplay: true,
+        smartSpeed: 300,
+        loop: true,
+        autoplayHoverPause: true,
+        dots: false,
+        arrows: false,
+        margin: 20,
+        nav: false,
+        responsive: {
+            0: {
+                items: 1,
+                margin: 0,
+            },
+            768: {
+                items: 2,
+            },
+            992: {
+                items: 2,
+            },
+            1200: {
+                items: 3,
+            },
+            1400: {
+                items: 3,      // Still 3 items; you can increase if desired
+                margin: 40,
             }
-        });
-    }
+        }
+    });
+}
+
 
 
 

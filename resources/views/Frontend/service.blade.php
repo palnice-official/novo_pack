@@ -10,7 +10,7 @@
                         <div class="wpo-breadcumb-wrap">
                             <h2>Service</h2>
                             <ul>
-                                <li><a href="{{('/')}}">Home</a></li>
+                                <li><a href="{{ url('/') }}">Home</a></li>
                                 <li><span>Service</span></li>
                             </ul>
                         </div>

@@ -5,9 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Client;
 use App\Models\Title;
 use Illuminate\Support\Facades\DB;
-
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use App\Http\Requests\Clients\StoreClientRequest;
+use App\Http\Requests\Clients\UpdateClientRequest;
 
 class ClientController extends Controller
 {
@@ -33,20 +34,23 @@ class ClientController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreClientRequest $request)
     {
-
-            $data = new  Client();
-             $data->fill($request->all());
-            if ($request->hasfile('image')) {
-                $file = $request->file('image');
-                $filename = date('YmdHi') . $file->getClientOriginalName();
-                $file->move(public_path('/Backend/images/certificate'), $filename);
-                $data->image = $filename;
-            }
-            $data->save();
-       return redirect()->route('Clients.index')->with('success', 'client created successfully.');
+        $data = new Client();
+        $data->fill($request->validated());
+    
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $filename = date('YmdHi') . '_' . $file->getClientOriginalName();
+            $file->move(public_path('/Backend/images/certificate'), $filename);
+            $data->image = $filename;
+        }
+    
+        $data->save();
+    
+        return redirect()->route('Clients.index')->with('success', 'Client created successfully.');
     }
+
 
     /**
      * Display the specified resource.
@@ -61,8 +65,6 @@ class ClientController extends Controller
      */
     public function edit($id)
     {
-
-
         $data =  Client::find($id);
         return view('admin.Clients.edit', compact('data'));
     }
@@ -70,29 +72,27 @@ class ClientController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $id)
+    public function update(UpdateClientRequest $request, $id)
     {
-        $data =  Client::find($id);
-        $filename = "";
-        $destinationpath = public_path('/Backend/images/certificate/');
+        $data = Client::findOrFail($id);
+        $validated = $request->validated();
+    
         if ($request->hasFile('image')) {
-            $files = $request->file('image');
-            //Remove Old Image
-            $usersImage = public_path("/Backend/images/certificate/$data"); // get previous image from folder
-            if (File::exists($usersImage)) {
-                File::delete($usersImage);
+            // Delete old image if exists
+            if ($data->image && File::exists(public_path("/Backend/images/certificate/{$data->image}"))) {
+                File::delete(public_path("/Backend/images/certificate/{$data->image}"));
             }
-            //Upload Image
-            $filename = "certificate-" . strtotime(date('d-m-Y h:i:s')) . "." . $files->getClientOriginalExtension();
-            $data->image = $filename;
-            $files->move($destinationpath, $filename);
+    
+            // Upload new image
+            $file = $request->file('image');
+            $filename = "certificate-" . time() . "." . $file->getClientOriginalExtension();
+            $file->move(public_path('/Backend/images/certificate/'), $filename);
+            $validated['image'] = $filename;
         }
-
-        $data->save();
-
-        $data->update($request->except('image')); // Exclude the 'image' field from the update
-
-        return redirect()->route('Clients.index')->with('success', 'Client updated successfully');
+    
+        $data->update($validated);
+    
+        return redirect()->route('Clients.index')->with('success', 'Client updated successfully.');
     }
 
     /**
@@ -105,20 +105,28 @@ class ClientController extends Controller
         return redirect()->route('Clients.index',compact('data'));
     }
 
-
     public function updatetitle8(Request $request)
     {
-        $data = Title::find(13);
+        $data = Title::find(6);
+    
+        if (!$data) {
+            return redirect()->route('Clients.index')->with('error', 'Title not found.');
+        }
+    
         $data->update($request->all());
-        $data->save();
-        return redirect()->route('Clients.index')->with('success', 'Successfully Update.');
-    } 
+    
+        return redirect()->route('Clients.index')->with('success', 'Title Successfully Updated.');
+    }
 
     public function show13()
     {
-        $data = DB::table('titles')->select('*')->where('id', 13)->first();
+        $data = Title::find(6);
+    
+        if (!$data) {
+            return redirect()->route('Clients.index')->with('error', 'Title not found.');
+        }
+    
         return view('admin.Clients.show', compact('data'));
     }
-
 
 }

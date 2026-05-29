@@ -2,81 +2,101 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Capabilities;
+use Illuminate\Http\Request;
+use App\Http\Requests\Capabilities\StoreCapabilityRequest;
+use App\Http\Requests\Capabilities\UpdateCapabilityRequest;
+
 class CapabilityController extends Controller
 {
+    /**
+     * Display a listing of the capabilities.
+     */
     public function index()
     {
-
         $cap = Capabilities::all();
-      
         return view('admin.Capabilities.list', compact('cap'));
     }
 
+    /**
+     * Show the form for creating a new capability.
+     */
     public function create()
     {
-        $cap = Capabilities::all();
-        return view('admin.Capabilities.create', compact('cap'));
+        return view('admin.Capabilities.create');
     }
 
-    public function store(Request $request)
+    /**
+     * Store a newly created capability in storage.
+     */
+    public function store(StoreCapabilityRequest $request)
     {
-        $cap = new Capabilities();
-        
-        $cap->fill($request->all());
-        if ($request->hasfile('cap_img')){
+        $cap = new Capabilities($request->validated());
+
+        if ($request->hasFile('cap_img')) {
             $file = $request->file('cap_img');
-            $filename = date('YmdHi') . $file->getClientOriginalName();
-            $file->move(public_path('/Backend/images/Capabilities'), $filename);
+            $filename = 'cap-' . time() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('Backend/images/Capabilities'), $filename);
             $cap->cap_img = $filename;
         }
-                  
+
         $cap->save();
 
-        return redirect()->route('capability.index')->with('success', 'Capabilities created successfully.');
-        
+        return redirect()->route('capability.index')->with('success', 'Capability created successfully.');
     }
 
-
+    /**
+     * Show the form for editing the specified capability.
+     */
     public function edit($id)
     {
-        $cap = Capabilities::find($id);
-        
+        $cap = Capabilities::findOrFail($id);
         return view('admin.Capabilities.edit', compact('cap'));
     }
 
-    public function update( Request $request,$id)
+    /**
+     * Update the specified capability in storage.
+     */
+    public function update(UpdateCapabilityRequest $request, $id)
     {
-       $cap = Capabilities::find($id);
-       
-       $filename = "";
-       $destination = public_path('/Backend/images/Capabilities');
-       if ($request->hasfile('cap_img')) {
-           $file = $request->file('cap_img');
-   
-           // Remove old image
-           $userImage = public_path("/Backend/images/Capabilities/{$cap->cap_img}");
-           if (file_exists($userImage)) {
-               unlink($userImage);
-           }
-   
-           // Upload Image
-           $filename = "cap-" . strtotime(date('d-m-Y h:i:s')) . "." . $file->getClientOriginalExtension();
-           $file->move($destination, $filename);
-           $cap->cap_img = $filename;
-       }
+        $cap = Capabilities::findOrFail($id);
 
-       $cap->update($request->except('cap_img')); // Exclude the 'image' field from the update
-   
-       return redirect()->route('capability.index')->with('success', 'capability updated successfully');
-   }
+        // Handle image upload if new image is provided
+        if ($request->hasFile('cap_img')) {
+            // Delete old image if it exists
+            $oldImagePath = public_path("Backend/images/Capabilities/{$cap->cap_img}");
+            if ($cap->cap_img && file_exists($oldImagePath)) {
+                unlink($oldImagePath);
+            }
 
-   public function destroy($id)
-    {
-        $cap=Capabilities::find($id);
-        $cap->delete();
-        return redirect()->route('capability.index',compact('cap'));
+            // Upload new image
+            $file = $request->file('cap_img');
+            $filename = 'cap-' . time() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('Backend/images/Capabilities'), $filename);
+            $cap->cap_img = $filename;
+        }
+
+        // Update other fields
+        $cap->update($request->except('cap_img'));
+
+        return redirect()->route('capability.index')->with('success', 'Capability updated successfully.');
     }
 
+    /**
+     * Remove the specified capability from storage.
+     */
+    public function destroy($id)
+    {
+        $cap = Capabilities::findOrFail($id);
+
+        // Delete associated image
+        $imagePath = public_path("Backend/images/Capabilities/{$cap->cap_img}");
+        if ($cap->cap_img && file_exists($imagePath)) {
+            unlink($imagePath);
+        }
+
+        $cap->delete();
+
+        return redirect()->route('capability.index')->with('success', 'Capability deleted successfully.');
+    }
 }

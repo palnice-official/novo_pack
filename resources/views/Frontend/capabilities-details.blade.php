@@ -33,14 +33,14 @@
 }
 </style>
         <!-- start of breadcumb-section -->
-        <div class="wpo-breadcumb-area" style="background: url({{ asset('/Backend/images/menu/'.$BreadCrumb->banner_image) }})">
+        <div class="wpo-breadcumb-area" style="background: url({{ asset('/Backend/images/menu/'.$BreadCrumb->banner_image) }})no-repeat center center/cover;">
             <div class="container">
                 <div class="row">
                     <div class="col-12">
                         <div class="wpo-breadcumb-wrap">
                             <h2>{{$BreadCrumb->page_name}}</h2>
                             <ul>
-                                <li><a href="{{('/')}}">Home</a></li>
+                                <li><a href="{{ url('/') }}">Home</a></li>
                                 <li><span>{{$BreadCrumb->page_name}}</span></li>
                             </ul>
                         </div>
@@ -49,63 +49,54 @@
             </div>
         </div>
 
-       
-     
         <section class="wpo-about-section section-padding">
-             @foreach($datas as $data)
-            <div class="container">
-                <section id="about" class="about-area about-p pt-120 p-relative">
-                        <div class="container">
-                            <div class="row align-items-center">
-                                <div class="col-lg-12 col-md-12 col-sm-12 pr-30 pb-30">
-                                    <div class="about-title second-atitle pb-25">  
+            @foreach($datas as $data)
+                <div class="container">
+                    <section id="about" class="about-area about-p pt-120 p-relative">
+                            <div class="container">
+                                <div class="row align-items-center">
+                                    <div class="col-lg-12 col-md-12 col-sm-12 pr-30 pb-30">
+                                        <div class="about-title second-atitle pb-25">  
                                             </br>
                                             <h3>{{$data->cap_title}}</h3>  
                                             <br>
-                                        
                                         </div>
-                                        
-                                    <div class="s-about-img p-relative  wow fadeInLeft  animated"   data-animation="fadeInLeft" data-delay=".4s" style="margin-bottom:15px;">
-                                        <img src="{{ asset('/Backend/images/Capabilities/' . $data->cap_img) }}" alt="img" style="box-shadow: 0px 0px 5px 0px rgb(0 0 0 / 40%);">    
+                                            
+                                        <!--<div class="s-about-img p-relative  wow fadeInLeft  animated"   data-animation="fadeInLeft" data-delay=".4s" style="margin-bottom:15px;">-->
+                                        <!--    <img src="{{ asset('/Backend/images/Capabilities/' . $data->cap_img) }}" alt="img" style="box-shadow: 0px 0px 5px 0px rgb(0 0 0 / 40%);">    -->
+                                        <!--</div>-->
                                     </div>
-
-
-                                
+                                    
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="about-content s-about-content wow fadeInRight animated" data-animation="fadeInRight" data-delay=".4s">
+                                            {!! $data->cap_desc !!}
+                                        
+                                            @if($data->cap_point_title || $data->cap_point1 || $data->cap_point2 || $data->cap_point3)
+                                                <div class="about-title second-atitle pb-10" style="text-align: justify;">
+                                                    <div class="title-strong" style="font-size: 17px; color: #1b1c1d; font-weight: bold; margin-top: 10px;">
+                                                        {{$data->cap_point_title}}
+                                                    </div>
+                                                </div>
+                                                <ul class="list-style-one mylist" style="font-size: 17px; color: #1b1c1d; text-align: justify;">
+                                                    @if($data->cap_point1)
+                                                        <li style="text-align: left;">{{$data->cap_point1}}</li>
+                                                    @endif
+                                                    @if($data->cap_point2)
+                                                        <li>{{$data->cap_point2}}</li>
+                                                    @endif
+                                                    @if($data->cap_point3)
+                                                        <li>{{$data->cap_point3}}</li>
+                                                    @endif
+                                                </ul>
+                                            @endif
+                                        </div>
+                                    </div>
                                 </div>
-                                
-                                <div class="col-lg-12 col-md-12 col-sm-12">
-                                 <div class="about-content s-about-content wow fadeInRight animated" data-animation="fadeInRight" data-delay=".4s">
-    {!! $data->cap_desc !!}
-
-    @if($data->cap_point_title || $data->cap_point1 || $data->cap_point2 || $data->cap_point3)
-        <div class="about-title second-atitle pb-10" style="text-align: justify;">
-            <div class="title-strong" style="font-weight: bold; margin-top: 10px;">
-                {{$data->cap_point_title}}
-            </div>
-        </div>
-        <ul class="list-style-one mylist" style="text-align: justify;">
-            @if($data->cap_point1)
-                <li style="text-align: left;">{{$data->cap_point1}}</li>
-            @endif
-            @if($data->cap_point2)
-                <li>{{$data->cap_point2}}</li>
-            @endif
-            @if($data->cap_point3)
-                <li>{{$data->cap_point3}}</li>
-            @endif
-        </ul>
-    @endif
-</div>
-
-                                </div>
-                            </div>
-                        </div>   
-                </section>                           
-            </div>
-                    @endforeach      
+                            </div>   
+                    </section>                           
+                </div>
+            @endforeach      
 		</section>
-           
-      
         </div>
         </section>
 

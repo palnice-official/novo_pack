@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Counter;
+use App\Http\Requests\Counter\CounterStoreRequest;
+use App\Http\Requests\Counter\CounterUpdateRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 
@@ -29,28 +31,27 @@ class CounterController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(CounterStoreRequest $request)
     {
-         $data = new Counter();
-          $data->fill($request->all());
-        if ($request->hasfile('image')) {
+        $data = new Counter();
+        $data->fill($request->validated());
+        
+        if ($request->hasFile('image')) {
             $file = $request->file('image');
-            $filename = date('YmdHi') . $file->getClientOriginalName();
+            $filename = 'counter-' . time() . '.' . $file->getClientOriginalExtension();
             $file->move(public_path('/Backend/images/banners'), $filename);
             $data->image = $filename;
-
-            $data->save();
-
-                return redirect()->route('counter.index')->with('success', 'counter created successfully.');
         }
-       
 
+        $data->save();
+
+        return redirect()->route('counter.index')->with('success', 'Counter created successfully.');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(counter $About)
+    public function show(Counter $counter)
     {
         //
     }
@@ -60,42 +61,36 @@ class CounterController extends Controller
      */
     public function edit($id)
     {
-
-
-        $data = Counter::find($id);
+        $data = Counter::findOrFail($id);
         return view('admin.Counter.edit', compact('data'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-
-    public function update(Request $request, $id)
+    public function update(CounterUpdateRequest $request, $id)
     {
-        $data = Counter::find($id);
-    $filename = "";
-    $destination = public_path('Backend/images/banners');
-    if ($request->hasfile('image')) {
-        $file = $request->file('image');
+        $data = Counter::findOrFail($id);
+        $destination = public_path('Backend/images/banners');
+        
+        if ($request->hasFile('image')) {
+            // Remove old image
+            $oldImagePath = public_path("Backend/images/banners/{$data->image}");
+            if (file_exists($oldImagePath)) {
+                unlink($oldImagePath);
+            }
 
-        // Remove old image
-        $userImage = public_path("Backend/images/banners/{$data->image}");
-        if (file_exists($userImage)) {
-            unlink($userImage);
+            // Upload new image
+            $file = $request->file('image');
+            $filename = 'counter-' . time() . '.' . $file->getClientOriginalExtension();
+            $file->move($destination, $filename);
+            $data->image = $filename;
         }
 
-        // Upload Image
-        $filename = "banner-" . strtotime(date('d-m-Y h:i:s')) . "." . $file->getClientOriginalExtension();
-        $file->move($destination, $filename);
-        $data->image = $filename;
-    }
-
-    $data->update($request->except('image'));
+        $data->update($request->except('image'));
         $data->save();
 
-
-
-        return redirect()->route('counter.index')->with('success', 'counter updated successfully');
+        return redirect()->route('counter.index')->with('success', 'Counter updated successfully.');
     }
 
     /**
@@ -103,10 +98,16 @@ class CounterController extends Controller
      */
     public function destroy($id)
     {
-        $data=Counter::find($id);
+        $data = Counter::findOrFail($id);
+        
+        // Delete associated image
+        $imagePath = public_path("Backend/images/banners/{$data->image}");
+        if (file_exists($imagePath)) {
+            unlink($imagePath);
+        }
+        
         $data->delete();
-        return redirect()->route('counter.index',compact('data'));
+        
+        return redirect()->route('counter.index')->with('success', 'Counter deleted successfully.');
     }
 }
-
-

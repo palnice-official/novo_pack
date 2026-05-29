@@ -7,6 +7,9 @@
 
 <style>
 
+.wpo-site-footer .social-widget ul li a {
+        padding-top: 8px;
+    }
  /* Height for mobile devices */
  @media (max-width: 768px) {     
         .myrow {
@@ -20,14 +23,14 @@
 @section('content')
 
         <!-- start of breadcumb-section -->
-        <div class="wpo-breadcumb-area" style="background: url({{ asset('/Backend/images/blogs/'.$BreadCrumb->banner_image) }})">
+        <div class="wpo-breadcumb-area" style="background: url({{ asset('/Backend/images/blogs/'.$BreadCrumb->banner_image) }})no-repeat center center/cover;">
             <div class="container">
                 <div class="row">
                     <div class="col-12">
                         <div class="wpo-breadcumb-wrap">
                             <h2>{{$BreadCrumb->title}}</h2>
                             <ul>
-                                <li><a href="{{('/')}}">Home</a></li>
+                                <li><a href="{{ url('/') }}">Home</a></li>
                                 <li><span>{{$BreadCrumb->title}}</span></li>
                             </ul>
                         </div>
@@ -49,7 +52,7 @@
                                 </div>
                                 <div class="entry-meta">
                                     <ul>
-                                        <li><i class="fi flaticon-user"></i> By <a href="#">{{$blog->posted_by}}</a> </li>
+                                        <!--<li><i class="fi flaticon-user"></i> By <a href="#">{{$blog->posted_by}}</a> </li>-->
                                         <li><i class="fi flaticon-calendar"></i>{{ \Carbon\Carbon::parse($blog->created_at)->format('M d, Y') }}</li>
                                     </ul>
                                 </div>
@@ -66,16 +69,24 @@
                                 <h3>Related Posts</h3>
                                 <div class="posts">
                                     @foreach($latest_blog as $b)
-                                    <div class="post">
-                                        <div class="img-holder">
-                                            <img src="{{ asset('/Backend/images/blogs/'.$b->image) }}" alt="{{$b->alt_tag}}">
+                                        {{-- Skip if the slug matches the current page --}}
+                                        @if(request()->is('blogdetails/'.$b->slug))
+                                            @continue
+                                        @endif
+                    
+                                        <div class="post">
+                                            <div class="img-holder">
+                                                <a href="{{ url('/blogdetails/'.$b->slug) }}">
+                                                    <img src="{{ asset('/Backend/images/blogs/'.$b->image) }}" alt="{{ $b->alt_tag }}">
+                                                </a>
+                                            </div>
+                                            <div class="details">
+                                                <h4>
+                                                    <a href="{{ url('/blogdetails/'.$b->slug) }}">{{ $b->title }}</a>
+                                                </h4>
+                                                <span class="date">{{ \Carbon\Carbon::parse($b->created_at)->format('M d, Y') }}</span>
+                                            </div>
                                         </div>
-                                        <div class="details">
-                                            <h4><a href="{{ url('/blogdetails/'.$b->slug) }}">{{$b->title}}</a>
-                                            </h4>
-                                            <span class="date">{{ \Carbon\Carbon::parse($b->created_at)->format('M d, Y') }}</span>
-                                        </div>
-                                    </div>
                                     @endforeach
                                 </div>
                             </div>

@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Helpers;
+
 use App\Models\Menu;
 use App\Models\Blog;
 use App\Models\Product;

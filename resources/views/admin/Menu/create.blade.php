@@ -29,72 +29,93 @@
                     <a href="{{url('menu')}}"><button type="submit" class="btn btn-primary">Back</button></a>
                         <h3>Add Pages</h3>
                         <div class="row">                  
-                            <div class="col-md-6">
+                            <div class="col-md-12">
                                 <form id="main" action="{{route('menu.store')}}" method="POST" enctype="multipart/form-data" >
                                                 @csrf
 
                                                 <div class="form-group row">
-                                                   <label class="col-sm-2 col-form-label">Page Name</label>
-                                                   <div class="col-sm-10">
-                                                      <input type="text" class="form-control" name="page_name" id="category_name" placeholder="Enter Page Name" required>
-                                                      <span class="messages"></span>
+                                                   <label class="col-sm-12 col-form-label">Page Name</label>
+                                                   <div class="col-sm-12">
+                                                      <input type="text" class="form-control @error('page_name') is-invalid @enderror" name="page_name" id="category_name" placeholder="Enter Page Name" col-sm-12>
+                                                        @error('page_name')
+                                                            <span class="text-danger">{{ $message }}</span>
+                                                        @enderror
                                                    </div>
                                                 </div>
                                                 
                                                 <div class="form-group row">
-                                                   <label class="col-sm-2 col-form-label">Slug</label>
-                                                   <div class="col-sm-10">
-                                                      <input type="text" class="form-control" name="slug" id="slug" placeholder="Enter Slug" required>
-                                                      <span class="messages"></span>
+                                                   <label class="col-sm-12 col-form-label">Slug</label>
+                                                   <div class="col-sm-12">
+                                                      <input type="text" class="form-control @error('slug') is-invalid @enderror" name="slug" id="slug" placeholder="Enter Slug" col-sm-12>
+                                                        @error('slug')
+                                                            <span class="text-danger">{{ $message }}</span>
+                                                        @enderror
                                                    </div>
                                                 </div>
 
                                                 <div class="form-group row">
-                                                   <label class="col-sm-2 col-form-label">Banner Image</label>
-                                                   <div class="col-sm-10">
-                                                      <input type="file" class="form-control" name="banner_image" id="p_img" required>
-                                                      <span class="messages"></span>
+                                                   <label class="col-sm-12 col-form-label">Banner Image</label>
+                                                   <div class="col-sm-12">
+                                                      <input type="file" class="form-control @error('banner_image') is-invalid @enderror" name="banner_image" id="p_img" accept=".jpg,.jpeg,.png,.webp,.svg" >
+                                                        @error('banner_image')
+                                                            <span class="text-danger">{{ $message }}</span>
+                                                        @enderror
                                                    </div>
                                                 </div>
                                                 
                                                 <div class="form-group row">
-                                                    <label class="col-sm-2 col-form-label">Alt Tag</label>
-                                                    <div class="col-sm-10">
-                                                       <input type="text" class="form-control" name="alt_tag" placeholder="Enter Alt Tag">
+                                                    <label class="col-sm-12 col-form-label">Alt Tag</label>
+                                                    <div class="col-sm-12">
+                                                       <input type="text" class="form-control @error('alt_tag') is-invalid @enderror" name="alt_tag" placeholder="Enter Alt Tag">
+                                                        @error('alt_tag')
+                                                            <span class="text-danger">{{ $message }}</span>
+                                                        @enderror
                                                     </div>
                                                 </div>
 
                                                 <div class="form-group row">
-                                                    <label class="col-sm-2 col-form-label">Meta Title</label>
-                                                    <div class="col-sm-10">
-                                                       <input type="text" class="form-control" name="meta_title" placeholder="Enter Meta Title">
+                                                    <label class="col-sm-12 col-form-label">Meta Title</label>
+                                                    <div class="col-sm-12">
+                                                       <input type="text" class="form-control @error('meta_title') is-invalid @enderror" name="meta_title" placeholder="Enter Meta Title">
+                                                       @error('meta_title')
+                                                            <span class="text-danger">{{ $message }}</span>
+                                                        @enderror
                                                     </div>
                                                 </div>
                                                 
                                                 <div class="form-group row">
-                                                    <label class="col-sm-2 col-form-label">Meta Keywords</label>
-                                                    <div class="col-sm-10">
-                                                       <input type="text" class="form-control" name="meta_keyword" placeholder="Enter Meta Keyword">
+                                                    <label class="col-sm-12 col-form-label">Meta Keywords</label>
+                                                    <div class="col-sm-12">
+                                                       <input type="text" class="form-control @error('meta_keyword') is-invalid @enderror" name="meta_keyword" placeholder="Enter Meta Keyword">
+                                                       @error('meta_keyword')
+                                                            <span class="text-danger">{{ $message }}</span>
+                                                        @enderror
                                                     </div>
                                                 </div>
                                                 
                                                 <div class="form-group row">
-                                                    <label class="col-sm-2 col-form-label">Meta Description</label>
-                                                    <div class="col-sm-10">
-                                                       <input type="text" class="form-control" name="meta_description" placeholder="Enter Meta Description">
+                                                    <label class="col-sm-12 col-form-label">Meta Description</label>
+                                                    <div class="col-sm-12">
+                                                       <input type="text" class="form-control @error('meta_description') is-invalid @enderror" name="meta_description" placeholder="Enter Meta Description">
+                                                       @error('meta_description')
+                                                            <span class="text-danger">{{ $message }}</span>
+                                                        @enderror
                                                     </div>
                                                 </div>
                                                 
                                                 <div class="form-group row">
-                                                    <label class="col-sm-2 col-form-label">Meta Canonical</label>
-                                                    <div class="col-sm-10">
-                                                       <input type="text" class="form-control" name="meta_canonical" placeholder="Enter Meta Canonical">
+                                                    <label class="col-sm-12 col-form-label">Meta Canonical</label>
+                                                    <div class="col-sm-12">
+                                                       <input type="text" class="form-control @error('meta_canonical') is-invalid @enderror" name="meta_canonical" placeholder="Enter Meta Canonical">
+                                                       @error('meta_canonical')
+                                                            <span class="text-danger">{{ $message }}</span>
+                                                        @enderror
                                                     </div>
                                                 </div>
                                                 
                                                 <div class="form-group row">
-                                                   <label class="col-sm-2"></label>
-                                                   <div class="col-sm-10">
+                                                   <label class="col-sm-12"></label>
+                                                   <div class="col-sm-12">
                                                       <button type="submit" class="btn btn-primary m-b-0">Submit</button>
                                                    </div>
                                                 </div>

@@ -49,16 +49,21 @@ $stat = DB::table('staticseos')->select('*')->first();
     <link href="{{ asset('assets/css/owl.theme.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/slick.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/slick-theme.css') }}" rel="stylesheet">
-    <link href="{{ asset('assets/css/swiper.min.css') }}" rel="stylesheet">
+    <!--<link href="{{ asset('assets/css/swiper.min.css') }}" rel="stylesheet">-->
     <link href="{{ asset('assets/css/owl.transitions.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/jquery.fancybox.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/odometer-theme-default.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/sass/style.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js">
+    <!-- Replace the old swiper.min.css with: -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+
 
     <script>
               function validateNumber(input) {
       input.value = input.value.replace(/[^0-9]/g, ''); // Remove any non-numeric characters
     }
-        </script>
+    </script>
+        
+    

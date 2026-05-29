@@ -9,7 +9,9 @@ $footer=DB::table('footers')->select('*')->first();
                         <div class="col col-lg-4 col-md-6 col-sm-12 col-12">
                             <div class="widget about-widget">
                                 <div class="logo widget-title">
-                                    <img src="{{ asset('/Backend/images/blogs/'.$footer->image) }}" alt="{{$footer->alt_tag}}">
+                                    <a href="{{ url('/') }}">
+                                      <img src="{{ asset('/Backend/images/blogs/'.$footer->image) }}" alt="{{$footer->alt_tag}}">
+                                    </a>
                                 </div>
                                 {!! $footer->news_description !!}
                                 <div class="social-widget">
@@ -62,7 +64,10 @@ $footer=DB::table('footers')->select('*')->first();
                 <div class="container">
                     <div class="row">
                         <div class="col col-xs-12">
-                            <p class="copyright"> Copyright &copy; {{ date('Y') }} NOVOPACKS. All Rights Reserved. <span>Designing & Developed by</span> <a href="https://www.rndtechnosoft.com/" style="color:yellow;">RnD Technosoft</a>.
+                            <p class="copyright"> Copyright &copy; {{ date('Y') }} 
+                            <a href="https://novopacks.in" target="_blank" rel="noopener noreferrer">NOVOPACKS.</a>
+                             All Rights Reserved. <span>Designed & Developed by</span> 
+                            <a href="https://www.rndtechnosoft.com/" style="color:#ffffff;">RnD Technosoft</a>.
                                 </p>
                         </div>
                     </div>

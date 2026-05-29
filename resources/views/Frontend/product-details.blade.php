@@ -7,6 +7,10 @@
     .product-details ul li {
     margin-left: 40px !important;
 }
+.wpo-site-footer .social-widget ul li a {
+        padding-top: 8px;
+    }
+    
 .line-1 {
   height: 5px;
   background: linear-gradient(to right, #000b47 0%, #96a0d6 50%, white 70%);
@@ -16,14 +20,14 @@
 @extends('Frontend.layouts.app')
 @section('content')
         <!-- start of breadcumb-section -->
-        <div class="wpo-breadcumb-area" style="background: url({{ asset('https://rndtd.com/demos/novo_pack/Backend/images/menu/certificate-1725452122.png') }})">
+        <div class="wpo-breadcumb-area" style="background: url({{ asset('https://rndtd.com/demos/novo_pack/Backend/images/menu/certificate-1759839524.png') }})no-repeat center center/cover;">
             <div class="container">
                 <div class="row">
                     <div class="col-12">
                         <div class="wpo-breadcumb-wrap">
                             <h2>{{$BreadCrumb->name}}</h2>
                             <ul>
-                                <li><a href="{{('/')}}">Home</a></li>
+                                <li><a href="{{ url('/') }}">Home</a></li>
                                  <li><a>Products</a></li>
                                 <li><span>{{$BreadCrumb->name}}</span></li>
                             </ul>
@@ -49,17 +53,17 @@
                                     <div class="post-slider owl-carousel">
                                         @foreach ($multiImages as $image)
                                             <div class="item">
-                                                <img src="{{ asset('Backend/images/products/'.$image) }}" alt>
+                                                <img src="{{ asset('Backend/images/products/'.$image) }}"  width="475" height="475" alt>
                                             </div>
                                         @endforeach    
                                     </div>
                                 </div>
                                 <div class="product-buttons" style="
-    margin-top: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-">
+                                    margin-top: 10px;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                ">
                                 <button type="button" class="btn btn-primary inquiry-btn" data-toggle="modal" data-target="#inquiryModal" style=" width: 40%;">
                                     Inquiry
                                 </button>

@@ -1,8 +1,9 @@
 @include('admin.header')
-<!-- [ Main Content ] start -->
+
 <section class="pcoded-main-container">
     <div class="pcoded-content">
-        <!-- [ breadcrumb ] start -->
+
+        <!-- Breadcrumb -->
         <div class="page-header">
             <div class="page-block">
                 <div class="row align-items-center">
@@ -11,74 +12,95 @@
                             <h3 class="m-b-10">Add Why Choose Us</h3>
                         </div>
                         <ul class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="{{url('home')}}"><i class="feather icon-home"></i></a></li>
-                            <li class="breadcrumb-item"><a href="{{url('wcs')}}">Why Choose Us</a></li>
-                            <li class="breadcrumb-item"><a href="#!">Create Why Choose Us</a></li>
+                            <li class="breadcrumb-item"><a href="{{ url('home') }}"><i class="feather icon-home"></i></a></li>
+                            <li class="breadcrumb-item"><a href="{{ url('wcs') }}">Why Choose Us</a></li>
+                            <li class="breadcrumb-item active">Create Why Choose Us</li>
                         </ul>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- [ breadcrumb ] end -->
-        <!-- [ Main Content ] start -->
+        <!-- End Breadcrumb -->
+
+        <!-- Main Form Section -->
         <div class="row">
-            <!-- [ form-element ] start -->
-            <div class="col-sm-12">
-                <div class="card">
+            <div class="col-12">
+                <div class="card shadow-sm">
                     <div class="card-body">
-                    <a href="{{url('wcs')}}"><button type="submit" class="btn btn-primary">Back</button></a>
-                        <h3>Add Why Choose Us</h3>
-                        <div class="row">                  
-                            <div class="col-md-6">
-                                <form action="{{route('wcs.store')}}" method="POST" enctype="multipart/form-data">
-                                @csrf
-                                <div class="form-group row">
-                                    <label class="col-sm-2 col-form-label">Title</label>
-                                    <div class="col-sm-10">
-                                        <input type="text" class="form-control" name="title" placeholder="Title" required />
-                                        <span class="messages"></span>
-                                    </div>
-                                </div>
-                                <div class="form-group row">
-                                    <label class="col-sm-4 col-form-label">Description</label>
-                                    <div class="col-sm-8">
-                                        <textarea class="textarea" rows="3" cols="50" type="text" name="description" class="form-control"  placeholder="Enter Description"></textarea>
-                                        <span class="messages"></span>
-                                    </div>
-                                </div>
-                                <div class="form-group row">
-                                    <label class="col-sm-2 col-form-label">Image</label>
-                                    <div class="col-sm-10">
-                                        <input type="file" class="form-control" name="image" id="p_img" required>
-                                        <span class="messages"></span>
-                                    </div>
-                                </div>
-    
-                                <div class="form-group row">
-                                    <label class="col-sm-2 col-form-label">Alt Tag</label>
-                                    <div class="col-sm-10">
-                                        <input type="text" class="form-control" name="alt_tag" id="p_name" placeholder="Enter Alt Tag" required>
-                                        <span class="messages"></span>
-                                    </div>
-                                </div>
-    
-                                <div class="form-group row">
-                                    <label class="col-sm-2"></label>
-                                    <div class="col-sm-10">
-                                        <button type="submit" class="btn btn-primary m-b-0">Submit</button>
-                                    </div>
-                                </div>
-                            </form>
-                            </div> 
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="mb-0">Create New Entry</h4>
+                            <a href="{{ url('wcs') }}" class="btn btn-outline-primary btn-sm">
+                                <i class="feather icon-arrow-left"></i> Back
+                            </a>
                         </div>
+
+                        <!-- Validation Error Display -->
+                        @if ($errors->any())
+                            <div class="alert alert-danger">
+                                <strong>Whoops!</strong> Please fix the following issues:
+                                <ul class="mb-0">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        <!-- Form -->
+                        <form action="{{ route('wcs.store') }}" method="POST" enctype="multipart/form-data">
+                            @csrf
+
+                            <!-- Title -->
+                            <div class="form-group">
+                                <label for="title" class="fw-bold">Title</label>
+                                <input type="text" name="title" class="form-control" placeholder="Enter Title" value="{{ old('title') }}">
+                                @error('title')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
+                            </div>
+
+                            <!-- Description -->
+                            <div class="form-group">
+                                <label for="description" class="fw-bold">Description</label>
+                                <textarea name="description" class="form-control" rows="4" placeholder="Enter Description">{{ old('description') }}</textarea>
+                                @error('description')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
+                            </div>
+
+                            <!-- Image -->
+                            <div class="form-group">
+                                <label for="image" class="fw-bold">Image <small class="text-muted">(jpg, jpeg, png, webp, svg)</small></label>
+                                <input type="file" name="image" class="form-control" accept="image/jpeg,image/jpg,image/png,image/webp,image/svg+xml">
+                                @error('image')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
+                            </div>
+
+                            <!-- Alt Tag -->
+                            <div class="form-group">
+                                <label for="alt_tag" class="fw-bold">Alt Tag</label>
+                                <input type="text" name="alt_tag" class="form-control" placeholder="Enter Alt Tag" value="{{ old('alt_tag') }}">
+                                @error('alt_tag')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
+                            </div>
+
+                            <!-- Submit -->
+                            <div class="text-right mt-4">
+                                <button type="submit" class="btn btn-primary px-4">Submit</button>
+                            </div>
+
+                        </form>
+
                     </div>
                 </div>
             </div>
-            <!-- [ form-element ] end -->
         </div>
-        <!-- [ Main Content ] end -->
+        <!-- End Main Form Section -->
 
     </div>
 </section>
-<!-- [ Main Content ] end -->
+
 @include('admin.footer')

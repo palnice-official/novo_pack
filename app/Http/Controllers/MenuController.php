@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Menu;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use App\Http\Requests\Menu\MenuStoreRequest;
+use App\Http\Requests\Menu\MenuUpdateRequest;
 
 class MenuController extends Controller
 {
@@ -16,7 +18,6 @@ class MenuController extends Controller
         $data = Menu::all();
         return view('admin.Menu.list', compact('data'));
     }
-
 
     /**
      * Show the form for creating a new resource.
@@ -30,21 +31,25 @@ class MenuController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(MenuStoreRequest $request)
     {
-
+        $validated = $request->validated();
+    
         $data = new Menu();
-        $data->fill($request->all());
-        if ($request->hasfile('banner_image')) {
+        $data->fill($validated);
+    
+        if ($request->hasFile('banner_image')) {
             $file = $request->file('banner_image');
-            $filename = date('YmdHi') . $file->getClientOriginalName();
+            $filename = date('YmdHi') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
             $file->move(public_path('Backend/images/menu'), $filename);
             $data->banner_image = $filename;
         }
+    
         $data->save();
+    
         return redirect()->route('menu.index')->with('success', 'Menu created successfully.');
     }
-
+    
     /**
      * Display the specified resource.
      */
@@ -58,8 +63,6 @@ class MenuController extends Controller
      */
     public function edit($id)
     {
-
-
         $data = Menu::find($id);
         return view('admin.Menu.edit', compact('data'));
     }
@@ -67,38 +70,48 @@ class MenuController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $id)
+    public function update(MenuUpdateRequest $request, $id)
     {
-        $data = Menu::find($id);
-        $filename = "";
-        $destinationpath = public_path('/Backend/images/menu/');
+        $data = Menu::findOrFail($id);
+        $validated = $request->validated();
+    
+        $destinationpath = public_path('Backend/images/menu/');
+    
         if ($request->hasFile('banner_image')) {
-            $files = $request->file('banner_image');
-            //Remove Old Image
-            $usersImage = public_path("/Backend/images/menu/$data"); // get previous image from folder
-            if (File::exists($usersImage)) {
-                File::delete($usersImage);
+            // Delete old image if exists
+            $oldImagePath = $destinationpath . $data->banner_image;
+            if (\File::exists($oldImagePath)) {
+                \File::delete($oldImagePath);
             }
-            //Upload Image
-            $filename = "certificate-" . strtotime(date('d-m-Y h:i:s')) . "." . $files->getClientOriginalExtension();
+    
+            // Upload new image
+            $file = $request->file('banner_image');
+            $filename = date('YmdHi') . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->move($destinationpath, $filename);
             $data->banner_image = $filename;
-            $files->move($destinationpath, $filename);
         }
-
+    
+        $data->fill($validated);
         $data->save();
-
-        $data->update($request->except('banner_image')); // Exclude the 'image' field from the update
-
-        return redirect()->route('menu.index')->with('success', 'Menu updated successfully');
+    
+        return redirect()->route('menu.index')->with('success', 'Menu updated successfully.');
     }
+
 
     /**
      * Remove the specified resource from storage.
      */
     public function destroy($id)
     {
-        $data = Menu::find($id);
+        $data = Menu::findOrFail($id);
+        
+        // Delete associated image
+        $imagePath = public_path('Backend/images/menu/' . $data->banner_image);
+        if (File::exists($imagePath)) {
+            File::delete($imagePath);
+        }
+        
         $data->delete();
-        return redirect()->route('menu.index', compact('data'));
+        return redirect()->route('menu.index')->with('success', 'Menu deleted successfully');
     }
 }

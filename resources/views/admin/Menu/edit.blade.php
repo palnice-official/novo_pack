@@ -29,85 +29,142 @@
                     <a href="{{url('menu')}}"><button type="submit" class="btn btn-primary">Back</button></a>
                         <h3>Update Pages</h3>
                         <div class="row">                  
-                            <div class="col-md-6">
-                            <form id="main" action="{{route('menu.update',$data->id)}}" method="POST" enctype="multipart/form-data" >
-                                                @method('PUT')
-                                                @csrf
+                            <div class="col-md-12">
+                            <form id="main" action="{{route('menu.update',$data->id)}}" method="POST" enctype="multipart/form-data">
+                                    @method('PUT')
+                                    @csrf
 
-                                                <div class="form-group row">
-                                                   <label class="col-sm-2 col-form-label">Page Name</label>
-                                                   <div class="col-sm-10">
-                                                      <input type="text" class="form-control" name="page_name" id="category_name" placeholder="Title" value="{{$data->page_name}}">
-                                                      <span class="messages"></span>
-                                                   </div>
-                                                </div>
-                                                
-                                                <div class="form-group row">
-                                                   <label class="col-sm-2 col-form-label">Slug</label>
-                                                   <div class="col-sm-10">
-                                                      <input type="text" class="form-control" name="slug" id="slug" placeholder="Sub-Title" value="{{$data->slug}}">
-                                                      <span class="messages"></span>
-                                                   </div>
-                                                </div>
+                                    <div class="form-group row">
+                                        <label class="col-md-12 col-form-label">Page Name <span class="text-danger">*</span></label>
+                                        <div class="col-md-12">
+                                            <input type="text" class="form-control @error('page_name') is-invalid @enderror" 
+                                                   name="page_name" id="category_name" 
+                                                   placeholder="Enter Page Name" 
+                                                   value="{{ old('page_name', $data->page_name) }}" d>
+                                            @error('page_name')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group row">
+                                        <label class="col-md-12 col-form-label">Slug <span class="text-danger">*</span></label>
+                                        <div class="col-md-12">
+                                            <input type="text" class="form-control @error('slug') is-invalid @enderror" 
+                                                   name="slug" id="slug" 
+                                                   placeholder="Enter Slug" 
+                                                   value="{{ old('slug', $data->slug) }}" d>
+                                            @error('slug')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
+                                    </div>
 
-                                                <div class="form-group row">
-                                                    <label class="col-sm-2 col-form-label">Banner Image<h6 style="font-size: 14px; color: red;">Size:(1200 X 400px)</h6></label>
-                                                    <div class="col-sm-10">
-                                                       <input type="file" class="form-control" name="banner_image" id="p_img">
-                                                       <span class="messages"></span>
-                                                    </div>
-                                                </div>
+                                    <div class="form-group row">
+                                        <label class="col-md-12 col-form-label">Banner Image
+                                            <small class="d-block text-muted">Size: 1200x400px<br>Max: 2MB<br>Types: jpg, jpeg, png, webp, svg</small>
+                                        </label>
+                                        <div class="col-md-12">
+                                            <input type="file" class="form-control-file @error('banner_image') is-invalid @enderror" 
+                                                   name="banner_image" id="p_img" 
+                                                   accept=".jpg,.jpeg,.png,.webp,.svg">
+                                            <small class="form-text text-muted">Leave empty to keep current image. Accepted formats: JPG, JPEG, PNG, WEBP, SVG (Max: 2MB)</small>
+                                            @error('banner_image')
+                                                <span class="text-danger d-block">{{ $message }}</span>
+                                            @enderror
+                                            <div id="imageError" class="text-danger d-block" style="display:none;"></div>
+                                        </div>
+                                    </div>
 
-                                                <div class="form-group row">
-                                                   <label class="col-sm-2 col-form-label"></label>
-                                                    <div class="col-sm-10">
-                                                        <img class="img-fluid card-img-top" style="height: 400px; width: 1200px;" src="{{ asset('Backend/images/menu/'.$data->banner_image) }}" alt="Image"><br><br>
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="form-group row">
-                                                   <label class="col-sm-2 col-form-label">Alt Tag</label>
-                                                   <div class="col-sm-10">
-                                                      <input type="text" class="form-control" name="alt_tag" id="alt_tag" placeholder="Enter Alt Tag" value="{{$data->alt_tag}}">
-                                                      <span class="messages"></span>
-                                                   </div>
-                                                </div>
+                                    <div class="form-group row">
+                                        <label class="col-md-12 col-form-label"></label>
+                                        <div class="col-md-12">
+                                            @if($data->banner_image)
+                                                <img class="img-fluid img-thumbnail" style="max-height: 200px; max-width: 600px;" 
+                                                     src="{{ asset('Backend/images/menu/'.$data->banner_image) }}" 
+                                                     alt="{{ $data->alt_tag }}">
+                                                <p class="text-muted mt-2">Current Image</p>
+                                            @else
+                                                <p class="text-muted">No image uploaded</p>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group row">
+                                        <label class="col-md-12 col-form-label">Alt Tag <span class="text-danger">*</span></label>
+                                        <div class="col-md-12">
+                                            <input type="text" class="form-control @error('alt_tag') is-invalid @enderror" 
+                                                   name="alt_tag" id="alt_tag" 
+                                                   placeholder="Enter Alt Tag (alphabetic only, max 100 chars)" 
+                                                   value="{{ old('alt_tag', $data->alt_tag) }}" 
+                                                   maxlength="100" d>
+                                            <small class="form-text text-muted">Alphabetic characters only, max 100 characters</small>
+                                            @error('alt_tag')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                            <div id="altTagError" class="text-danger" style="display:none;"></div>
+                                        </div>
+                                    </div>
 
-                                                <div class="form-group row">
-                                                    <label class="col-sm-2 col-form-label">Meta Title</label>
-                                                    <div class="col-sm-10">
-                                                       <input type="text" class="form-control" name="meta_title" value="{{$data->meta_title}}">
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="form-group row">
-                                                    <label class="col-sm-2 col-form-label">Meta Keywords</label>
-                                                    <div class="col-sm-10">
-                                                       <input type="text" class="form-control" name="meta_keyword" value="{{$data->meta_keyword}}">
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="form-group row">
-                                                    <label class="col-sm-2 col-form-label">Meta Description</label>
-                                                    <div class="col-sm-10">
-                                                       <input type="text" class="form-control" name="meta_description" value="{{$data->meta_description}}">
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="form-group row">
-                                                    <label class="col-sm-2 col-form-label">Meta Canonical</label>
-                                                    <div class="col-sm-10">
-                                                       <input type="text" class="form-control" name="meta_canonical" value="{{$data->meta_canonical}}">
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="form-group row">
-                                                   <label class="col-sm-2"></label>
-                                                   <div class="col-sm-10">
-                                                      <button type="submit" class="btn btn-primary m-b-0">Submit</button>
-                                                   </div>
-                                                </div>
-                                             </form>
+                                    <div class="form-group row">
+                                        <label class="col-md-12 col-form-label">Meta Title</label>
+                                        <div class="col-md-12">
+                                            <input type="text" class="form-control @error('meta_title') is-invalid @enderror" 
+                                                   name="meta_title" 
+                                                   placeholder="Enter Meta Title" 
+                                                   value="{{ old('meta_title', $data->meta_title) }}">
+                                            @error('meta_title')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group row">
+                                        <label class="col-md-12 col-form-label">Meta Keywords</label>
+                                        <div class="col-md-12">
+                                            <input type="text" class="form-control @error('meta_keyword') is-invalid @enderror" 
+                                                   name="meta_keyword" 
+                                                   placeholder="Enter Meta Keywords" 
+                                                   value="{{ old('meta_keyword', $data->meta_keyword) }}">
+                                            @error('meta_keyword')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group row">
+                                        <label class="col-md-12 col-form-label">Meta Description</label>
+                                        <div class="col-md-12">
+                                            <textarea class="form-control @error('meta_description') is-invalid @enderror" 
+                                                      name="meta_description" 
+                                                      placeholder="Enter Meta Description" 
+                                                      rows="3">{{ old('meta_description', $data->meta_description) }}</textarea>
+                                            @error('meta_description')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group row">
+                                        <label class="col-md-12 col-form-label">Meta Canonical</label>
+                                        <div class="col-md-12">
+                                            <input type="url" class="form-control @error('meta_canonical') is-invalid @enderror" 
+                                                   name="meta_canonical" 
+                                                   placeholder="Enter Meta Canonical URL" 
+                                                   value="{{ old('meta_canonical', $data->meta_canonical) }}">
+                                            @error('meta_canonical')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group row">
+                                        <label class="col-md-12"></label>
+                                        <div class="col-md-12">
+                                            <button type="submit" class="btn btn-primary m-b-0">Update</button>
+                                        </div>
+                                    </div>
+                                </form>
                             </div> 
                         </div>
                     </div>
